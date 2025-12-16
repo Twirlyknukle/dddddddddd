@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+  font-family: monospace;
+}
+
+/* Calm fake loading screen */
+#loading {
+  position: absolute;
+  inset: 0;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+/* Jumpscare */
+#scare {
+  position: absolute;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  color: white;
+  opacity: 0;
+  z-index: 2;
+}
+
+/* Face flicker */
+.face {
+  animation: flicker 0.05s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Screen shake */
+.shake {
+  animation: shake 0.08s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-20px, 15px); }
+  50% { transform: translate(20px, -15px); }
+  75% { transform: translate(-15px, -20px); }
+  100% { transform: translate(0,0); }
+}
+
+/* White flash */
+.flash {
+  background: white !important;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">LOADING FILES...</div>
+
+<div id="scare">
+  <div class="face">😱</div>
+</div>
+
+<audio id="scream">
+  <source src="https://www.myinstants.com/media/sounds/female_scream.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+setTimeout(() => {
+  document.getElementById("loading").style.display = "none";
+
+  const scare = document.getElementById("scare");
+  scare.style.opacity = "1";
+  scare.classList.add("shake");
+
+  document.body.classList.add("flash");
+  setTimeout(() => document.body.classList.remove("flash"), 100);
+
+  document.getElementById("scream").play();
+}, 4000);
+</script>
+
+</body>
+</html>
